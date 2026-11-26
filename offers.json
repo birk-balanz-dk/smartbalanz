@@ -1,0 +1,445 @@
+{
+  "week": "Uge 49, 2026",
+  "updated": "2026-11-26",
+  "deals": [
+    {
+      "id": 1,
+      "store": "Netto",
+      "name": "Økologisk kokosmælk",
+      "price": 10,
+      "unit": "1 dåse (400 ml)",
+      "keywords": [
+        "kokosmælk"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 2,
+      "store": "Netto",
+      "name": "Økologiske kikærter",
+      "price": 10,
+      "unit": "1 dåse",
+      "keywords": [
+        "kikærter"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 3,
+      "store": "Netto",
+      "name": "Økologiske flåede/hakkede tomater",
+      "price": 10,
+      "unit": "1 dåse (400 g)",
+      "keywords": [
+        "hakkede tomater",
+        "flåede tomater",
+        "tomater"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 4,
+      "store": "Netto",
+      "name": "Økologiske sorte/kidney bønner",
+      "price": 10,
+      "unit": "1 dåse",
+      "keywords": [
+        "sorte bønner",
+        "kidneybønner",
+        "hvide bønner",
+        "bønner"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 5,
+      "store": "Netto",
+      "name": "Økologiske rødbeder",
+      "price": 10,
+      "unit": "500 g",
+      "keywords": [
+        "rødbeder",
+        "rødbede"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 6,
+      "store": "Netto",
+      "name": "Økologiske kartofler",
+      "price": 10,
+      "unit": "1 kg",
+      "keywords": [
+        "kartofler"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 7,
+      "store": "Netto",
+      "name": "Økologiske gulerødder",
+      "price": 10,
+      "unit": "600 g",
+      "keywords": [
+        "gulerødder",
+        "gulerod"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 8,
+      "store": "Netto",
+      "name": "Økologisk broccoli",
+      "price": 10,
+      "unit": "1 stk",
+      "keywords": [
+        "broccoli",
+        "blomkål"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 9,
+      "store": "Netto",
+      "name": "Økologisk spidskål eller grønkål",
+      "price": 10,
+      "unit": "1 stk / pose",
+      "keywords": [
+        "spidskål",
+        "grønkål"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 10,
+      "store": "Netto",
+      "name": "Økologisk avocado (2-pak)",
+      "price": 15,
+      "unit": "2 stk",
+      "keywords": [
+        "avocado"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 11,
+      "store": "Netto",
+      "name": "Græsk inspireret yoghurt 10%",
+      "price": 15,
+      "unit": "1 bøtte",
+      "keywords": [
+        "græsk yoghurt"
+      ],
+      "cat": "Mejeri"
+    },
+    {
+      "id": 12,
+      "store": "Netto",
+      "name": "Karolines Køkken Piskefløde / Cremefraiche",
+      "price": 12,
+      "unit": "250-500 ml",
+      "keywords": [
+        "piskefløde",
+        "fløde",
+        "cremefraiche"
+      ],
+      "cat": "Mejeri"
+    },
+    {
+      "id": 13,
+      "store": "Netto",
+      "name": "Danske æbler",
+      "price": 15,
+      "unit": "1 pose",
+      "keywords": [
+        "æbler",
+        "æble"
+      ],
+      "cat": "Frugt"
+    },
+    {
+      "id": 14,
+      "store": "REMA 1000",
+      "name": "REMA 1000 økologiske æg",
+      "price": 22,
+      "unit": "10 stk",
+      "keywords": [
+        "æg"
+      ],
+      "cat": "Mejeri & Æg"
+    },
+    {
+      "id": 15,
+      "store": "REMA 1000",
+      "name": "Dansk rødkål",
+      "price": 6,
+      "unit": "1 stk",
+      "keywords": [
+        "rødkål"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 16,
+      "store": "REMA 1000",
+      "name": "Danske æbler",
+      "price": 12,
+      "unit": "1 kg",
+      "keywords": [
+        "æbler",
+        "æble"
+      ],
+      "cat": "Frugt"
+    },
+    {
+      "id": 17,
+      "store": "REMA 1000",
+      "name": "Økologiske løg",
+      "price": 10,
+      "unit": "1 pose",
+      "keywords": [
+        "løg",
+        "rødløg"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 18,
+      "store": "REMA 1000",
+      "name": "Økologisk grønkål eller spidskål",
+      "price": 10,
+      "unit": "1 pose / stk",
+      "keywords": [
+        "grønkål",
+        "spidskål"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 19,
+      "store": "REMA 1000",
+      "name": "Danske kartofler",
+      "price": 10,
+      "unit": "2 kg",
+      "keywords": [
+        "kartofler"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 20,
+      "store": "REMA 1000",
+      "name": "Frossen spinat eller ærter",
+      "price": 10,
+      "unit": "1 pose",
+      "keywords": [
+        "spinat",
+        "ærter"
+      ],
+      "cat": "Frost"
+    },
+    {
+      "id": 21,
+      "store": "REMA 1000",
+      "name": "Granatæbler (2 stk)",
+      "price": 12,
+      "unit": "2 stk",
+      "keywords": [
+        "granatæble"
+      ],
+      "cat": "Frugt"
+    },
+    {
+      "id": 22,
+      "store": "REMA 1000",
+      "name": "Bønner eller kikærter på dåse",
+      "price": 7,
+      "unit": "1 dåse",
+      "keywords": [
+        "kikærter",
+        "sorte bønner",
+        "kidneybønner",
+        "hvide bønner"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 23,
+      "store": "REMA 1000",
+      "name": "Hakkede tomater på dåse",
+      "price": 7,
+      "unit": "1 dåse",
+      "keywords": [
+        "hakkede tomater",
+        "tomater"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 24,
+      "store": "føtex",
+      "name": "Taverna Salatost i tern (feta)",
+      "price": 15,
+      "unit": "1 pakke",
+      "keywords": [
+        "feta",
+        "ost",
+        "gedeost"
+      ],
+      "cat": "Mejeri"
+    },
+    {
+      "id": 25,
+      "store": "føtex",
+      "name": "Økologisk ingefær",
+      "price": 10,
+      "unit": "1 bakke",
+      "keywords": [
+        "ingefær"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 26,
+      "store": "føtex",
+      "name": "Økologiske cherrytomater",
+      "price": 12,
+      "unit": "1 bakke",
+      "keywords": [
+        "cherrytomater",
+        "tomater"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 27,
+      "store": "føtex",
+      "name": "Økologiske pastinakker eller knoldselleri",
+      "price": 10,
+      "unit": "400 g / 1 stk",
+      "keywords": [
+        "pastinakker",
+        "knoldselleri"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 28,
+      "store": "føtex",
+      "name": "Økologiske røde linser",
+      "price": 12,
+      "unit": "1 pose",
+      "keywords": [
+        "røde linser",
+        "grønne linser"
+      ],
+      "cat": "Kolonial"
+    },
+    {
+      "id": 29,
+      "store": "føtex",
+      "name": "Arla Karolines Piskefløde 0,5 l",
+      "price": 12,
+      "unit": "500 ml",
+      "keywords": [
+        "piskefløde",
+        "fløde"
+      ],
+      "cat": "Mejeri"
+    },
+    {
+      "id": 30,
+      "store": "føtex",
+      "name": "Agurk (1 stk)",
+      "price": 5,
+      "unit": "1 stk",
+      "keywords": [
+        "agurk"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 31,
+      "store": "Lidl",
+      "name": "Økologisk hokkaido græskar",
+      "price": 12,
+      "unit": "1 stk",
+      "keywords": [
+        "hokkaido græskar",
+        "græskar"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 32,
+      "store": "Lidl",
+      "name": "Valnøddekerner eller mandler",
+      "price": 20,
+      "unit": "200 g",
+      "keywords": [
+        "valnødder",
+        "mandler"
+      ],
+      "cat": "Nødder & Kerner"
+    },
+    {
+      "id": 33,
+      "store": "Lidl",
+      "name": "Røde peberfrugter",
+      "price": 12,
+      "unit": "500 g",
+      "keywords": [
+        "peberfrugt",
+        "rød peberfrugt"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 34,
+      "store": "Lidl",
+      "name": "Danske gulerødder",
+      "price": 7,
+      "unit": "1 kg",
+      "keywords": [
+        "gulerødder"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 35,
+      "store": "Coop",
+      "name": "Løg eller hvidløg",
+      "price": 6,
+      "unit": "1 net / pose",
+      "keywords": [
+        "løg",
+        "hvidløg"
+      ],
+      "cat": "Grønt"
+    },
+    {
+      "id": 36,
+      "store": "Coop",
+      "name": "Lurpak eller Kærgården smør",
+      "price": 14,
+      "unit": "200 g",
+      "keywords": [
+        "smør"
+      ],
+      "cat": "Mejeri"
+    },
+    {
+      "id": 37,
+      "store": "Coop",
+      "name": "Coop mandler eller nødder",
+      "price": 18,
+      "unit": "150-200 g",
+      "keywords": [
+        "mandler",
+        "valnødder",
+        "græskarkerner"
+      ],
+      "cat": "Nødder & Kerner"
+    }
+  ]
+}

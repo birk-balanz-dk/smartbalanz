@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ugens Tilbuds-Madplan — SmartBalanz</title>
+<meta name="description" content="Smart ugeplanlægger til singler, pensionister og familier. Matcher ugens bedste supermarkedstilbud med nordiske råvarer og dit ugentlige budget.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b09;
+    --surface: #141210;
+    --surface2: #1c1a16;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ebe2;
+    --muted: #8a8376;
+    --gold: #b8955a;
+    --gold-light: #d4b07a;
+    --gold-pale: rgba(184,149,90,0.09);
+    --green: #4a7a5a;
+    --green-light: #6ea37f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(12,11,9,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--bg) !important;
+    padding: 0.5rem 1.2rem !important;
+    border-radius: 2px;
+    font-weight: 500 !important;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--muted); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 200;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .mobile-close {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    font-size: 1.5rem; color: var(--muted);
+    background: none; border: none; cursor: pointer;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 7.5rem 1.5rem 3rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+
+  .hero-sub {
+    max-width: 660px;
+    margin: 0 auto 1.5rem;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: var(--gold-pale);
+    border: 1px solid rgba(184,149,90,0.25);
+    border-radius: 2px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  /* CONTROL PANEL */
+  .controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .control-block label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pill-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.55rem 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .pill-btn:hover { border-color: rgba(184,149,90,0.4); color: var(--text); }
+  .pill-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .store-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .budget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+  }
+
+  .budget-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+    height: 6px;
+    background: var(--surface2);
+  }
+
+  .budget-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  .controls-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 0.8rem 1.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* TIP BANNER */
+  .tip-banner {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--text);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* MAIN LAYOUT */
+  .planner-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+  }
+
+  /* DAY CARDS */
+  .days-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+    transition: border-color 0.2s;
+  }
+
+  .day-card:hover { border-color: rgba(184,149,90,0.35); }
+
+  .day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .day-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .diet-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    background: rgba(74,122,90,0.18);
+    color: var(--green-light);
+    border: 1px solid rgba(74,122,90,0.35);
+  }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .day-ingredients {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+
+  .matched-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .deal-chip {
+    font-size: 0.74rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--surface2);
+    border: 1px solid rgba(184,149,90,0.28);
+    color: var(--gold-light);
+    border-radius: 2px;
+  }
+
+  .day-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .swap-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .swap-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* SHOPPING LIST */
+  .shopping-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--green);
+    border-radius: 4px;
+    padding: 1.6rem;
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .total-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 1.2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 1.4rem;
+  }
+
+  .total-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+  }
+
+  .store-group { margin-bottom: 1.3rem; }
+
+  .store-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.6rem;
+  }
+
+  .shop-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    font-size: 0.84rem;
+    color: var(--text);
+  }
+
+  .shop-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .shop-item input[type="checkbox"] {
+    margin-top: 0.22rem;
+    accent-color: var(--green);
+  }
+
+  .shop-item.checked span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .shop-price {
+    color: var(--gold-light);
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  .list-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+
+  /* ALL DEALS DRAWER */
+  .deals-drawer {
+    margin-top: 3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+  }
+
+  .drawer-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .deals-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+  .deals-grid.open { display: grid; }
+
+  .mini-deal {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+    border-radius: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); }
+  .footer-tagline { font-size: 0.78rem; color: var(--muted); font-style: italic; font-family: 'Cormorant Garamond', serif; }
+  .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+  .footer-links a { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+
+  @media (max-width: 860px) {
+    .planner-layout { grid-template-columns: 1fr; }
+    .shopping-card { position: static; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media print {
+    nav, .controls-card, .deals-drawer, .swap-btn, .list-actions, footer { display: none !important; }
+    body { background: #fff; color: #111; }
+    .day-card, .shopping-card { background: #fff; border: 1px solid #ccc; color: #111; }
+    .day-title, .total-price, .shop-price { color: #111; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="index.html" onclick="closeMobile()">Start</a>
+  <a href="smartbalanz_bounce.html" onclick="closeMobile()">Bounce Walking (KR)</a>
+  <a href="smartbalanz_quiz_v3.html" onclick="closeMobile()">Quiz & Kortlægning</a>
+  <a href="smartbalanz_madplan_4uger.html" onclick="closeMobile()">Nyt Nordisk Balanz Kost</a>
+  <a href="smartbalanz_tilbud.html" onclick="closeMobile()">Tilbuds-Madplan (Uge)</a>
+  <a href="smartbalanz_tracker.html" onclick="closeMobile()">Metabolisk Tracker</a>
+  <a href="smartbalanz_runer.html" onclick="closeMobile()">Rune Orakel</a>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">SmartBalanz</a>
+  <ul class="nav-links">
+    <li><a href="smartbalanz_bounce.html">Bounce Walking</a></li>
+    <li><a href="smartbalanz_quiz_v3.html">Quiz</a></li>
+    <li><a href="smartbalanz_madplan_4uger.html">Madplan</a></li>
+    <li><a href="smartbalanz_tilbud.html" class="active">Tilbudsplan</a></li>
+    <li><a href="smartbalanz_tracker.html">Tracker</a></li>
+    <li><a href="smartbalanz_runer.html">Runer</a></li>
+    <li><a href="smartbalanz_quiz_v3.html" class="nav-cta">Tag testen</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">SmartBalanz · Nyt Nordisk Balanz Kost</div>
+  <h1 class="hero-title">Ugens <em>Tilbuds-Madplan</em></h1>
+  <p class="hero-sub">
+    Bygget til singler, pensionister, par og familier. Vi matcher ugens reelle supermarkedstilbud med råvarer der går igen på tværs af ugen — så du sparer penge, undgår madspild og holder blodsukkeret stabilt.
+  </p>
+  <div class="status-pill" id="dataStatus">Indlæser ugens tilbud & opskrifter...</div>
+</header>
+
+<main class="container">
+  <section class="controls-card">
+    <div class="controls-grid">
+      <div class="control-block">
+        <label>1. Husstandsstørrelse</label>
+        <div class="pill-group" id="householdGroup">
+          <button class="pill-btn" data-size="1" onclick="setHousehold(1)">1 person (Single / Pensionist)</button>
+          <button class="pill-btn active" data-size="2" onclick="setHousehold(2)">2 personer</button>
+          <button class="pill-btn" data-size="4" onclick="setHousehold(4)">4 personer</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <label>2. Kostpræference</label>
+        <div class="pill-group" id="dietGroup">
+          <button class="pill-btn active" data-diet="vegetar" onclick="setDiet('vegetar')">Kun Vegetar</button>
+          <button class="pill-btn" data-diet="fisk" onclick="setDiet('fisk')">Vegetar & Fisk</button>
+          <button class="pill-btn" data-diet="alle" onclick="setDiet('alle')">Alle retter</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="budget-header">
+          <label style="margin:0;">3. Ugentligt Tilbudsbudget</label>
+          <span class="budget-value"><span id="budgetDisplay">250</span> kr.</span>
+        </div>
+        <input type="range" id="budgetSlider" min="75" max="450" step="15" value="250" oninput="onBudgetChange(this.value)">
+        <div class="budget-scale">
+          <span>75 kr.</span>
+          <span>250 kr.</span>
+          <span>450 kr.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-block" style="margin-bottom:1.5rem;">
+      <label>4. Vælg dine supermarkeder</label>
+      <div class="pill-group" id="storeGroup">
+        <button class="pill-btn store-btn active" data-store="Netto" onclick="toggleStore('Netto')">Netto</button>
+        <button class="pill-btn store-btn active" data-store="REMA 1000" onclick="toggleStore('REMA 1000')">REMA 1000</button>
+        <button class="pill-btn store-btn active" data-store="føtex" onclick="toggleStore('føtex')">føtex</button>
+        <button class="pill-btn store-btn active" data-store="Lidl" onclick="toggleStore('Lidl')">Lidl</button>
+        <button class="pill-btn store-btn active" data-store="Coop" onclick="toggleStore('Coop')">Coop</button>
+      </div>
+    </div>
+
+    <div class="controls-footer">
+      <div style="font-size:0.8rem;color:var(--muted);">
+        Ingen login · Beregnes 100% lokalt i din browser
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn-outline" onclick="window.print()">Print plan & liste</button>
+        <button class="btn-gold" onclick="generatePlan()">Vælg nye 7 retter</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tip-banner" id="householdTip">
+    <strong>Smart genbrug for 2 personer:</strong> Samme pakke feta, grønkål, rødkål eller bakke æg fordeles automatisk over flere dage i ugen, så hele pakken bliver brugt.
+  </div>
+
+  <div class="planner-layout">
+    <div>
+      <h2 class="section-heading">Din 7-dages madplan</h2>
+      <div class="days-list" id="daysContainer"></div>
+    </div>
+
+    <aside class="shopping-card">
+      <h2 class="section-heading" style="margin-bottom:0.8rem;">Indkøbsliste (Tilbud)</h2>
+      <div class="total-banner">
+        <div>
+          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);">Estimeret tilbudspris</div>
+          <div style="font-size:0.76rem;color:var(--muted);" id="matchedCountLabel">0 tilbudsvarer matchet</div>
+        </div>
+        <div class="total-price"><span id="totalCost">0</span> kr.</div>
+      </div>
+
+      <div id="shoppingListContainer"></div>
+
+      <div class="list-actions">
+        <button class="btn-outline" style="flex:1;" onclick="copyShoppingList()" id="copyBtn">Kopiér liste</button>
+      </div>
+      <p style="font-size:0.74rem;color:var(--muted);margin-top:0.9rem;line-height:1.5;">
+        Basisvarer fra skabet (olivenolie, ghee, krydderier, salt, peber, tørrede linser/gryn) tælles ikke med i ugens tilbudsbeløb.
+      </p>
+    </aside>
+  </div>
+
+  <section class="deals-drawer">
+    <button class="drawer-toggle" onclick="toggleDrawer()">
+      <span>Se alle råvaretilbud i databasen (<span id="dealCountBadge">0</span>)</span>
+      <span id="drawerArrow" style="color:var(--gold);">+</span>
+    </button>
+    <div class="deals-grid" id="allDealsGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">SmartBalanz</div>
+  <div class="footer-tagline">Hvis du vil forstå din metabolisme,<br>kan du lige så godt starte her.</div>
+  <ul class="footer-links">
+    <li><a href="smartbalanz_quiz_v3.html">Quiz</a></li>
+    <li><a href="smartbalanz_madplan_4uger.html">Madplan</a></li>
+    <li><a href="smartbalanz_tilbud.html">Tilbudsplan</a></li>
+    <li><a href="smartbalanz_tracker.html">Tracker</a></li>
+    <li><a href="smartbalanz_runer.html">Runer</a></li>
+  </ul>
+</footer>
+
+<script>
+const DAYS = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
+
+const FALLBACK_DEALS = [
+  {id:1,store:"Netto",name:"Økologisk kokosmælk",price:10,unit:"1 dåse (400 ml)",keywords:["kokosmælk"],cat:"Kolonial"},
+  {id:2,store:"Netto",name:"Økologiske kikærter",price:10,unit:"1 dåse",keywords:["kikærter"],cat:"Kolonial"},
+  {id:3,store:"Netto",name:"Økologiske flåede/hakkede tomater",price:10,unit:"1 dåse (400 g)",keywords:["hakkede tomater","flåede tomater","tomater"],cat:"Kolonial"},
+  {id:4,store:"Netto",name:"Økologiske sorte/kidney bønner",price:10,unit:"1 dåse",keywords:["sorte bønner","kidneybønner","hvide bønner","bønner"],cat:"Kolonial"},
+  {id:5,store:"Netto",name:"Økologiske rødbeder",price:10,unit:"500 g",keywords:["rødbeder","rødbede"],cat:"Grønt"},
+  {id:6,store:"Netto",name:"Økologiske kartofler",price:10,unit:"1 kg",keywords:["kartofler"],cat:"Grønt"},
+  {id:7,store:"Netto",name:"Økologiske gulerødder",price:10,unit:"600 g",keywords:["gulerødder","gulerod"],cat:"Grønt"},
+  {id:8,store:"Netto",name:"Økologisk broccoli",price:10,unit:"1 stk",keywords:["broccoli","blomkål"],cat:"Grønt"},
+  {id:9,store:"Netto",name:"Økologisk spidskål eller grønkål",price:10,unit:"1 stk / pose",keywords:["spidskål","grønkål"],cat:"Grønt"},
+  {id:10,store:"Netto",name:"Økologisk avocado (2-pak)",price:15,unit:"2 stk",keywords:["avocado"],cat:"Grønt"},
+  {id:11,store:"Netto",name:"Græsk inspireret yoghurt 10%",price:15,unit:"1 bøtte",keywords:["græsk yoghurt"],cat:"Mejeri"},
+  {id:12,store:"Netto",name:"Karolines Køkken Piskefløde / Cremefraiche",price:12,unit:"250-500 ml",keywords:["piskefløde","fløde","cremefraiche"],cat:"Mejeri"},
+  {id:13,store:"Netto",name:"Danske æbler",price:15,unit:"1 pose",keywords:["æbler","æble"],cat:"Frugt"},
+  {id:14,store:"REMA 1000",name:"REMA 1000 økologiske æg",price:22,unit:"10 stk",keywords:["æg"],cat:"Mejeri & Æg"},
+  {id:15,store:"REMA 1000",name:"Dansk rødkål",price:6,unit:"1 stk",keywords:["rødkål"],cat:"Grønt"},
+  {id:16,store:"REMA 1000",name:"Danske æbler",price:12,unit:"1 kg",keywords:["æbler","æble"],cat:"Frugt"},
+  {id:17,store:"REMA 1000",name:"Økologiske løg",price:10,unit:"1 pose",keywords:["løg","rødløg"],cat:"Grønt"},
+  {id:18,store:"REMA 1000",name:"Økologisk grønkål eller spidskål",price:10,unit:"1 pose / stk",keywords:["grønkål","spidskål"],cat:"Grønt"},
+  {id:19,store:"REMA 1000",name:"Danske kartofler",price:10,unit:"2 kg",keywords:["kartofler"],cat:"Grønt"},
+  {id:20,store:"REMA 1000",name:"Frossen spinat eller ærter",price:10,unit:"1 pose",keywords:["spinat","ærter"],cat:"Frost"},
+  {id:21,store:"REMA 1000",name:"Granatæbler (2 stk)",price:12,unit:"2 stk",keywords:["granatæble"],cat:"Frugt"},
+  {id:22,store:"REMA 1000",name:"Bønner eller kikærter på dåse",price:7,unit:"1 dåse",keywords:["kikærter","sorte bønner","kidneybønner","hvide bønner"],cat:"Kolonial"},
+  {id:23,store:"REMA 1000",name:"Hakkede tomater på dåse",price:7,unit:"1 dåse",keywords:["hakkede tomater","tomater"],cat:"Kolonial"},
+  {id:24,store:"føtex",name:"Taverna Salatost i tern (feta)",price:15,unit:"1 pakke",keywords:["feta","ost","gedeost"],cat:"Mejeri"},
+  {id:25,store:"føtex",name:"Økologisk ingefær",price:10,unit:"1 bakke",keywords:["ingefær"],cat:"Grønt"},
+  {id:26,store:"føtex",name:"Økologiske cherrytomater",price:12,unit:"1 bakke",keywords:["cherrytomater","tomater"],cat:"Grønt"},
+  {id:27,store:"føtex",name:"Økologiske pastinakker eller knoldselleri",price:10,unit:"400 g / 1 stk",keywords:["pastinakker","knoldselleri"],cat:"Grønt"},
+  {id:28,store:"føtex",name:"Økologiske røde linser",price:12,unit:"1 pose",keywords:["røde linser","grønne linser"],cat:"Kolonial"},
+  {id:29,store:"føtex",name:"Arla Karolines Piskefløde 0,5 l",price:12,unit:"500 ml",keywords:["piskefløde","fløde"],cat:"Mejeri"},
+  {id:30,store:"føtex",name:"Agurk (1 stk)",price:5,unit:"1 stk",keywords:["agurk"],cat:"Grønt"},
+  {id:31,store:"Lidl",name:"Økologisk hokkaido græskar",price:12,unit:"1 stk",keywords:["hokkaido græskar","græskar"],cat:"Grønt"},
+  {id:32,store:"Lidl",name:"Valnøddekerner eller mandler",price:20,unit:"200 g",keywords:["valnødder","mandler"],cat:"Nødder & Kerner"},
+  {id:33,store:"Lidl",name:"Røde peberfrugter",price:12,unit:"500 g",keywords:["peberfrugt","rød peberfrugt"],cat:"Grønt"},
+  {id:34,store:"Lidl",name:"Danske gulerødder",price:7,unit:"1 kg",keywords:["gulerødder"],cat:"Grønt"},
+  {id:35,store:"Coop",name:"Løg eller hvidløg",price:6,unit:"1 net / pose",keywords:["løg","hvidløg"],cat:"Grønt"},
+  {id:36,store:"Coop",name:"Lurpak eller Kærgården smør",price:14,unit:"200 g",keywords:["smør"],cat:"Mejeri"},
+  {id:37,store:"Coop",name:"Coop mandler eller nødder",price:18,unit:"150-200 g",keywords:["mandler","valnødder","græskarkerner"],cat:"Nødder & Kerner"}
+];
+
+const FALLBACK_RECIPES = [
+  {id:1,title:"One Pot Grøn Dahl med Spinat",diet:"vegetar",servings:2,ingredients:"150 g grønne linser; 75 g røde linser; 200 ml kokosmælk; 100 g spinat; 1 stk løg; 15 g frisk ingefær; 1 fed hvidløg"},
+  {id:2,title:"Lun Quinoasalat med Rødbede og Feta",diet:"vegetar",servings:2,ingredients:"100 g quinoa; 200 g rødbeder; 100 g feta; 30 g valnødder; 1 bundt persille; 1 spsk olivenolie"},
+  {id:3,title:"Æggekage med Spinat og Tomat",diet:"vegetar",servings:2,ingredients:"4 stk æg; 100 g spinat; 150 g tomater; 50 ml mælk; 60 g ost; 1 spsk ghee"},
+  {id:4,title:"Bagt Hokkaido med Feta og Timian",diet:"vegetar",servings:2,ingredients:"0.5 stk hokkaido græskar; 100 g feta; 2 spsk olivenolie; 30 g græskarkerner"},
+  {id:5,title:"Lun Rødkålssalat med Æbler og Linser",diet:"vegetar",servings:2,ingredients:"400 g rødkål; 100 g røde linser; 1 stk æble; 1 stk løg; 2 spsk æblecidereddike; 1 spsk olivenolie"},
+  {id:6,title:"Krydret Kikærtegryde med Spinat og Tomat",diet:"vegetar",servings:2,ingredients:"240 g kikærter; 100 g spinat; 200 g hakkede tomater; 1 stk løg; 1 fed hvidløg; 1 spsk olivenolie"},
+  {id:7,title:"Blomkåls-Kartoffelmos med Græsk Yoghurt",diet:"vegetar",servings:2,ingredients:"400 g blomkål; 200 g kartofler; 100 g græsk yoghurt 10%; 1 spsk ghee"},
+  {id:8,title:"Æblesalat med Grønkål og Gedeost",diet:"vegetar",servings:2,ingredients:"100 g grønkål; 2 stk æbler; 60 g gedeost; 30 g valnødder; 1 stk citron; 2 spsk olivenolie"},
+  {id:9,title:"Rødbedebøffer med Quinoa og Feta",diet:"vegetar",servings:2,ingredients:"200 g rødbeder; 75 g quinoa; 75 g feta; 1 stk æg; 30 g havregryn; 1 spsk ghee"},
+  {id:10,title:"Linsegryde med Gulerod og Selleri",diet:"vegetar",servings:2,ingredients:"150 g røde linser; 150 g gulerødder; 100 g knoldselleri; 1 stk løg; 200 g hakkede tomater; 1 spsk olivenolie"},
+  {id:11,title:"Kartoffelgratin med Ost og Porre",diet:"vegetar",servings:2,ingredients:"400 g kartofler; 1 stk porre; 100 g ost; 150 ml piskefløde; 1 fed hvidløg"},
+  {id:12,title:"Vegetarisk Bolognese med Røde Linser",diet:"vegetar",servings:2,ingredients:"150 g røde linser; 250 g hakkede tomater; 150 g gulerødder; 1 stk løg; 1 fed hvidløg; 150 g fuldkornspasta"},
+  {id:13,title:"One Pot Chili sin Carne",diet:"vegetar",servings:2,ingredients:"150 g røde linser; 240 g sorte bønner; 240 g kidneybønner; 400 g hakkede tomater; 1 stk rød peberfrugt; 1 stk løg"},
+  {id:14,title:"One Pot Indisk Vegetar Karry",diet:"vegetar",servings:2,ingredients:"240 g kikærter; 100 g røde linser; 200 ml kokosmælk; 150 g spinat; 1 stk løg; 15 g frisk ingefær"},
+  {id:15,title:"Vegetarisk Karrysuppe med Kokosmælk",diet:"vegetar",servings:2,ingredients:"200 g gulerødder; 250 g kartofler; 200 ml kokosmælk; 1 stk løg; 1 stk æble"},
+  {id:16,title:"Cremet Kartoffel-Porresuppe",diet:"vegetar",servings:2,ingredients:"500 g kartofler; 2 stk porrer; 1 stk løg; 1 fed hvidløg; 150 ml piskefløde; 1 spsk ghee"},
+  {id:17,title:"Cremet Grønkålssuppe med Fløde",diet:"vegetar",servings:2,ingredients:"300 g kartofler; 150 g grønkål; 1 stk løg; 100 ml piskefløde; 1 spsk ghee"},
+  {id:18,title:"Linsesovs med Kokos og Peberfrugt",diet:"vegetar",servings:2,ingredients:"100 g røde linser; 1 stk løg; 1 stk rød peberfrugt; 200 g hakkede tomater; 200 ml kokosmælk; 150 g ris"},
+  {id:19,title:"Bagt Aubergine med Tomat og Mozzarella",diet:"vegetar",servings:2,ingredients:"1 stk aubergine; 200 g hakkede tomater; 125 g mozzarella; 1 fed hvidløg; 1 spsk olivenolie"},
+  {id:20,title:"Fuldkornspasta med Broccoli og Parmesan",diet:"vegetar",servings:2,ingredients:"150 g fuldkornspasta; 200 g broccoli; 50 g parmesan; 100 ml piskefløde; 1 fed hvidløg"},
+  {id:21,title:"Grøntsagswok med Broccoli og Sesam",diet:"vegetar",servings:2,ingredients:"150 g fuldkornsnudler; 200 g broccoli; 150 g gulerødder; 1 stk rød peberfrugt; 20 g sesamfrø; 2 spsk sojasauce"},
+  {id:22,title:"Bagt Græskar og Peberfrugtcreme med Couscous",diet:"vegetar",servings:2,ingredients:"0.5 stk hokkaido græskar; 2 stk røde peberfrugter; 150 g grov couscous; 75 g mandler; 1 stk citron; 1 fed hvidløg"},
+  {id:23,title:"Helstegt Blomkål med Sesam og Salat",diet:"vegetar",servings:2,ingredients:"0.5 stk blomkål; 15 g sesamfrø; 2 spsk olivenolie; 150 g cherrytomater; 100 g spidskål"},
+  {id:24,title:"Cremet Kartoffelsalat med Hvide Bønner",diet:"vegetar",servings:2,ingredients:"400 g kartofler; 240 g hvide bønner; 100 g græsk yoghurt 10%; 1 bundt purløg; 1 stk rødløg"},
+  {id:25,title:"Frisk Agurkesalat med Quinoa og Feta",diet:"vegetar",servings:2,ingredients:"1 stk agurk; 100 g quinoa; 100 g feta; 1 bundt dild; 1 spsk æblecidereddike; 1 spsk olivenolie"},
+  {id:26,title:"Rugbrødsmad med Æg og Avocado",diet:"vegetar",servings:2,ingredients:"4 skiver rugbrød; 3 stk æg; 1 stk avocado; 50 g spinat; 1 spsk mayonnaise"},
+  {id:27,title:"Couscoussalat med Kikærter og Granatæble",diet:"vegetar",servings:2,ingredients:"100 g grov couscous; 120 g kikærter; 0.5 stk granatæble; 1 stk citron; 1 bundt persille; 1 spsk olivenolie"},
+  {id:28,title:"Gulerods- og Pastinakbrud",diet:"vegetar",servings:2,ingredients:"250 g hvedemel; 150 g gulerødder; 100 g pastinakker; 150 ml mælk; 1 spsk smør"},
+  {id:29,title:"Proteinpandekager med Græsk Yoghurt",diet:"vegetar",servings:2,ingredients:"100 g havregryn; 2 stk æg; 200 ml mælk; 150 g græsk yoghurt 10%; 1 stk æble"},
+  {id:30,title:"Cremet Risengrød med Quinoa og Kanel",diet:"vegetar",servings:2,ingredients:"100 g grødris; 50 g quinoa; 500 ml sødmælk; 1 spsk smør"},
+  {id:31,title:"Spidskålswok med Æg og Nødder",diet:"vegetar",servings:2,ingredients:"250 g spidskål; 3 stk æg; 150 g gulerødder; 40 g mandler; 2 spsk sojasauce; 1 spsk ghee"},
+  {id:32,title:"Bønnepostej med Rødbede og Rugbrød",diet:"vegetar",servings:2,ingredients:"240 g hvide bønner; 1 stk løg; 1 fed hvidløg; 100 g rødbeder; 4 skiver rugbrød; 1 spsk olivenolie"},
+  {id:33,title:"Omelet med Porre og Gedeost",diet:"vegetar",servings:2,ingredients:"4 stk æg; 1 stk porre; 60 g gedeost; 1 spsk ghee; 100 g cherrytomater"},
+  {id:34,title:"Marineret Rødkål med Avocado og Valnødder",diet:"vegetar",servings:2,ingredients:"300 g rødkål; 1 stk avocado; 40 g valnødder; 1 stk appelsin; 1 spsk olivenolie"},
+  {id:35,title:"Rodfrugtfad med Feta og Græskarkerner",diet:"vegetar",servings:2,ingredients:"250 g gulerødder; 200 g pastinakker; 200 g kartofler; 100 g feta; 30 g græskarkerner; 2 spsk olivenolie"},
+  {id:51,title:"Svamperagout med Kartoffelmos",diet:"vegetar",servings:2,ingredients:"300 g kartofler; 650 g blandede svampe; 1 fed hvidløg; 150 ml rødvin; 200 ml vand; 1 spsk ghee"},
+  {id:36,title:"Matjessild med Æg og Purløg",diet:"fisk",servings:2,ingredients:"150 g matjessild; 3 stk æg; 50 g cremefraiche 38%; 1 bundt purløg; 4 skiver rugbrød"},
+  {id:37,title:"Dampet Torsk med Smør, Persille og Kartofler",diet:"fisk",servings:2,ingredients:"300 g torsk; 400 g kartofler; 150 g gulerødder; 25 g smør; 1 bundt persille"},
+  {id:38,title:"Fiskefrikadeller med Quinoa og Dild",diet:"fisk",servings:2,ingredients:"250 g torsk; 75 g quinoa; 1 stk æg; 1 stk løg; 1 bundt dild; 1 spsk ghee"},
+  {id:39,title:"Fisk i Fad med Citron og Porre",diet:"fisk",servings:2,ingredients:"300 g torsk; 1 stk porre; 150 g gulerødder; 1 stk citron; 100 ml piskefløde"},
+  {id:40,title:"Torskefrikadeller med Rødbedesalat",diet:"fisk",servings:2,ingredients:"250 g torsk; 200 g rødbeder; 1 stk æg; 1 stk løg; 100 g græsk yoghurt 10%"},
+  {id:41,title:"Bagt Laks med Citron og Broccoli",diet:"fisk",servings:2,ingredients:"250 g laks; 250 g broccoli; 1 stk citron; 1 spsk olivenolie; 1 bundt dild"},
+  {id:42,title:"Fiskesuppe med Rodfrugter og Dild",diet:"fisk",servings:2,ingredients:"250 g torsk; 200 g kartofler; 150 g gulerødder; 1 stk porre; 100 ml piskefløde; 1 bundt dild"},
+  {id:43,title:"Rugbrød med Varmrøget Makrel og Æg",diet:"fisk",servings:2,ingredients:"150 g makrel; 2 stk æg; 1 stk agurk; 4 skiver rugbrød; 1 bundt purløg"},
+  {id:44,title:"Saftige Frikadeller med Linser og Kartofler",diet:"kød",servings:2,ingredients:"150 g hakket oksekød; 100 g røde linser; 1 stk løg; 1 stk æg; 400 g kartofler"},
+  {id:45,title:"Æggekage med Bacon og Spinat",diet:"kød",servings:2,ingredients:"4 stk æg; 75 g bacon; 100 g spinat; 150 g tomater; 50 ml mælk"},
+  {id:46,title:"Gule Ærter med Gulerødder og Bacon",diet:"kød",servings:2,ingredients:"200 g gule ærter; 100 g røde linser; 100 g bacon; 1 stk løg; 150 g gulerødder"},
+  {id:47,title:"One Pot Kylling i Karry med Grønt",diet:"kød",servings:2,ingredients:"250 g kyllingebryst; 100 g røde linser; 150 g gulerødder; 1 stk løg; 200 ml kokosmælk"},
+  {id:48,title:"One Pot Kylling med Broccoli og Fløde",diet:"kød",servings:2,ingredients:"250 g kyllingebryst; 200 g broccoli; 100 g quinoa; 100 ml piskefløde; 1 stk løg"},
+  {id:49,title:"Tarteletter med Kylling og Grønt",diet:"kød",servings:2,ingredients:"4 stk tarteletter; 200 g kyllingebryst; 100 g knoldselleri; 100 g ærter; 100 g gulerødder"},
+  {id:50,title:"Chili con Carne med Bønner",diet:"kød",servings:2,ingredients:"200 g hakket oksekød; 240 g sorte bønner; 240 g kidneybønner; 400 g hakkede tomater; 1 stk løg"}
+];
+
+let state = {
+  deals: FALLBACK_DEALS,
+  weekLabel: "Uge 49, 2026",
+  recipes: FALLBACK_RECIPES,
+  household: 2,
+  diet: "vegetar",
+  budget: 250,
+  stores: new Set(["Netto", "REMA 1000", "føtex", "Lidl", "Coop"]),
+  plan: []
+};
+
+function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+  const out = [];
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const cols = lines[i].split(',');
+    if (headers.includes('diet')) {
+      out.push({
+        id: parseInt(cols[0]) || i,
+        title: (cols[1] || '').trim(),
+        diet: (cols[2] || 'vegetar').trim().toLowerCase(),
+        servings: parseFloat(cols[3]) || 2,
+        ingredients: cols.slice(4).join(',').trim()
+      });
+    } else {
+      out.push({
+        id: parseInt(cols[0]) || i,
+        title: (cols[1] || '').trim(),
+        diet: 'vegetar',
+        servings: parseFloat(cols[2]) || 2,
+        ingredients: cols.slice(3).join(',').trim()
+      });
+    }
+  }
+  return out;
+}
+
+async function initData() {
+  let sourceNotes = [];
+  try {
+    const rOffers = await fetch('./offers.json', { cache: 'no-store' });
+    if (rOffers.ok) {
+      const json = await rOffers.json();
+      if (json.deals && json.deals.length) {
+        state.deals = json.deals;
+        state.weekLabel = json.week || state.weekLabel;
+        sourceNotes.push(state.weekLabel);
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const rCsv = await fetch('./balanz_recipes_clean_v2.csv', { cache: 'no-store' });
+    if (rCsv.ok) {
+      const txt = await rCsv.text();
+      const parsed = parseCSV(txt);
+      if (parsed.length) state.recipes = parsed;
+    }
+  } catch (e) {}
+
+  document.getElementById('dataStatus').textContent =
+    `${state.weekLabel} · ${state.deals.length} råvaretilbud · ${state.recipes.length} opskrifter klar`;
+  renderAllDeals();
+  generatePlan();
+}
+
+function scaleIngredients(ingStr, baseServings, targetHousehold) {
+  const ratio = targetHousehold / (baseServings || 2);
+  return ingStr.split(';').map(part => {
+    const s = part.trim();
+    const m = s.match(/^([0-9]+(?:[.,][0-9]+)?)\s*(.*)$/);
+    if (!m) return s;
+    const num = parseFloat(m[1].replace(',', '.')) * ratio;
+    const formatted = Number.isInteger(num) ? num : Math.round(num * 10) / 10;
+    return `${formatted} ${m[2]}`;
+  }).join(' · ');
+}
+
+function getFilteredRecipes() {
+  return state.recipes.filter(r => {
+    if (state.diet === 'vegetar') return r.diet === 'vegetar';
+    if (state.diet === 'fisk') return r.diet === 'vegetar' || r.diet === 'fisk';
+    return true;
+  });
+}
+
+function matchDealsForRecipe(recipe) {
+  const activeDeals = state.deals.filter(d => state.stores.has(d.store));
+  const ingLow = recipe.ingredients.toLowerCase();
+  const matched = [];
+  for (const deal of activeDeals) {
+    const hit = (deal.keywords || []).some(kw => ingLow.includes(kw.toLowerCase()));
+    if (hit) {
+      // Avoid duplicate keyword hits on the exact same ingredient
+      const alreadySameKw = matched.find(m => m.keywords[0] === deal.keywords[0]);
+      if (!alreadySameKw || deal.price < alreadySameKw.price) {
+        if (alreadySameKw) matched.splice(matched.indexOf(alreadySameKw), 1);
+        matched.push(deal);
+      }
+    }
+  }
+  return matched;
+}
+
+function computeShoppingSummary(planRecipes) {
+  const dealMap = new Map();
+  const ratio = state.household / 2;
+
+  for (const r of planRecipes) {
+    const matches = matchDealsForRecipe(r);
+    for (const d of matches) {
+      if (!dealMap.has(d.id)) {
+        dealMap.set(d.id, { deal: d, uses: 0 });
+      }
+      dealMap.get(d.id).uses += ratio;
+    }
+  }
+
+  // Bulk-pack smart sharing: 1 pack covers up to ~2.5 recipe uses for standard veggies/dairy
+  const items = [];
+  let total = 0;
+  for (const entry of dealMap.values()) {
+    const packs = Math.max(1, Math.ceil(entry.uses / 2.2));
+    const lineCost = packs * entry.deal.price;
+    total += lineCost;
+    items.push({ ...entry.deal, packs, lineCost });
+  }
+  return { items, total };
+}
+
+function generatePlan() {
+  const candidates = getFilteredRecipes().map(r => ({
+    recipe: r,
+    matches: matchDealsForRecipe(r)
+  }));
+
+  // Shuffle with slight weight toward recipes with more deal matches
+  const weighted = [...candidates].sort((a, b) => (b.matches.length - a.matches.length) + (Math.random() * 3 - 1.5));
+
+  let chosen = weighted.slice(0, 7).map(x => x.recipe);
+
+  // If over budget, swap highest-cost recipes with cheaper/shared-ingredient candidates
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const { total } = computeShoppingSummary(chosen);
+    if (total <= state.budget) break;
+    const pool = weighted.map(x => x.recipe).filter(r => !chosen.some(c => c.id === r.id));
+    if (!pool.length) break;
+    const replaceIdx = Math.floor(Math.random() * chosen.length);
+    chosen[replaceIdx] = pool[attempt % pool.length];
+  }
+
+  state.plan = chosen;
+  renderAll();
+}
+
+function swapDay(dayIndex) {
+  const candidates = getFilteredRecipes().filter(r => !state.plan.some(p => p.id === r.id));
+  if (!candidates.length) return;
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  state.plan[dayIndex] = pick;
+  renderAll();
+}
+
+function setHousehold(size) {
+  state.household = size;
+  document.querySelectorAll('#householdGroup .pill-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.size) === size);
+  });
+  const tip = document.getElementById('householdTip');
+  if (size === 1) {
+    tip.innerHTML = '<strong>Single / Pensionist-tip (1 person):</strong> Mængderne er skaleret ned til 1 person. Tilbered gerne dobbelt portion af gryderetter (f.eks. dahl eller suppe) til dagen efter — så sparer du både strøm, tid og bruger hele råvarepakken.';
+  } else if (size === 2) {
+    tip.innerHTML = '<strong>Smart genbrug for 2 personer:</strong> Samme pakke feta, grønkål, rødkål eller bakke æg fordeles automatisk over flere dage i ugen, så hele pakken bliver brugt.';
+  } else {
+    tip.innerHTML = '<strong>Familie-skalering (4 personer):</strong> Alle ingredienser og pakkeantal er ganget op til 4 personer, så indkøbslisten passer til hele ugen.';
+  }
+  renderAll();
+}
+
+function setDiet(diet) {
+  state.diet = diet;
+  document.querySelectorAll('#dietGroup .pill-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.diet === diet);
+  });
+  generatePlan();
+}
+
+function onBudgetChange(val) {
+  state.budget = parseInt(val);
+  document.getElementById('budgetDisplay').textContent = val;
+  generatePlan();
+}
+
+function toggleStore(store) {
+  if (state.stores.has(store)) {
+    if (state.stores.size === 1) return;
+    state.stores.delete(store);
+  } else {
+    state.stores.add(store);
+  }
+  document.querySelectorAll('#storeGroup .store-btn').forEach(b => {
+    b.classList.toggle('active', state.stores.has(b.dataset.store));
+  });
+  renderAll();
+}
+
+function renderAll() {
+  const daysEl = document.getElementById('daysContainer');
+  daysEl.innerHTML = state.plan.map((r, idx) => {
+    const matches = matchDealsForRecipe(r);
+    const chipsHtml = matches.length
+      ? matches.map(m => `<span class="deal-chip">${m.store}: ${m.name} (${m.price},-)</span>`).join('')
+      : `<span class="deal-chip" style="color:var(--muted);border-color:var(--border);">Basisvarer fra skabet</span>`;
+    const dietLabel = r.diet === 'vegetar' ? 'Vegetar' : (r.diet === 'fisk' ? 'Fisk' : 'Kød');
+    return `
+      <article class="day-card">
+        <div class="day-top">
+          <span class="day-badge">${DAYS[idx]} · ${state.household} pers.</span>
+          <span class="diet-tag">${dietLabel}</span>
+        </div>
+        <h3 class="day-title">${r.title}</h3>
+        <div class="day-ingredients">${scaleIngredients(r.ingredients, r.servings, state.household)}</div>
+        <div class="matched-chips">${chipsHtml}</div>
+        <div class="day-actions">
+          <span style="font-size:0.75rem;color:var(--muted);">Opskrift #${r.id}</span>
+          <button class="swap-btn" onclick="swapDay(${idx})">Skift ret ↻</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  const { items, total } = computeShoppingSummary(state.plan);
+  document.getElementById('totalCost').textContent = total;
+  document.getElementById('matchedCountLabel').textContent = `${items.length} tilbudsvarer matchet`;
+
+  const grouped = {};
+  for (const it of items) {
+    if (!grouped[it.store]) grouped[it.store] = [];
+    grouped[it.store].push(it);
+  }
+
+  const listEl = document.getElementById('shoppingListContainer');
+  if (!items.length) {
+    listEl.innerHTML = `<p style="font-size:0.85rem;color:var(--muted);">Ingen tilbudsvarer matchet for de valgte butikker.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = Object.entries(grouped).map(([store, sItems]) => {
+    const sub = sItems.reduce((acc, x) => acc + x.lineCost, 0);
+    return `
+      <div class="store-group">
+        <div class="store-header">
+          <span>${store}</span>
+          <span>${sub} kr.</span>
+        </div>
+        ${sItems.map(item => `
+          <div class="shop-item">
+            <label>
+              <input type="checkbox" onchange="this.closest('.shop-item').classList.toggle('checked')">
+              <span>${item.packs > 1 ? item.packs + '× ' : ''}${item.name} <small style="color:var(--muted);">(${item.unit})</small></span>
+            </label>
+            <span class="shop-price">${item.lineCost},-</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAllDeals() {
+  document.getElementById('dealCountBadge').textContent = state.deals.length;
+  document.getElementById('allDealsGrid').innerHTML = state.deals.map(d => `
+    <div class="mini-deal">
+      <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-light);margin-bottom:0.25rem;">${d.store} · ${d.cat}</div>
+      <div style="font-size:0.9rem;color:var(--text);margin-bottom:0.25rem;">${d.name}</div>
+      <div style="font-size:0.8rem;color:var(--gold-light);">${d.price} kr. <span style="color:var(--muted);">(${d.unit})</span></div>
+    </div>
+  `).join('');
+}
+
+function toggleDrawer() {
+  const grid = document.getElementById('allDealsGrid');
+  const open = grid.classList.toggle('open');
+  document.getElementById('drawerArrow').textContent = open ? '−' : '+';
+}
+
+function copyShoppingList() {
+  const { items, total } = computeShoppingSummary(state.plan);
+  const grouped = {};
+  for (const it of items) {
+    if (!grouped[it.store]) grouped[it.store] = [];
+    grouped[it.store].push(it);
+  }
+  let lines = [`SmartBalanz Indkøbsliste (${state.weekLabel} · ${state.household} pers.)`, `Estimeret total: ${total} kr.`, ""];
+  for (const [store, sItems] of Object.entries(grouped)) {
+    lines.push(`--- ${store} ---`);
+    for (const it of sItems) {
+      lines.push(`• ${it.packs > 1 ? it.packs + 'x ' : ''}${it.name} (${it.unit}) — ${it.lineCost} kr.`);
+    }
+    lines.push("");
+  }
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Kopieret ✓';
+    setTimeout(() => btn.textContent = 'Kopiér liste', 2000);
+  });
+}
+
+initData();
+</script>
+</body>
+</html>

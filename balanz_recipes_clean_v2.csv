@@ -1,0 +1,52 @@
+id,title,diet,servings,ingredients
+1,One Pot Grøn Dahl med Spinat,vegetar,2,150 g grønne linser; 75 g røde linser; 200 ml kokosmælk; 100 g spinat; 1 stk løg; 15 g frisk ingefær; 1 fed hvidløg
+2,Lun Quinoasalat med Rødbede og Feta,vegetar,2,100 g quinoa; 200 g rødbeder; 100 g feta; 30 g valnødder; 1 bundt persille; 1 spsk olivenolie
+3,Æggekage med Spinat og Tomat,vegetar,2,4 stk æg; 100 g spinat; 150 g tomater; 50 ml mælk; 60 g ost; 1 spsk smør
+4,Bagt Hokkaido med Feta og Timian,vegetar,2,0.5 stk hokkaido græskar; 100 g feta; 2 spsk olivenolie; 30 g græskarkerner
+5,Lun Rødkålssalat med Æbler og Linser,vegetar,2,400 g rødkål; 100 g røde linser; 1 stk æble; 1 stk løg; 2 spsk æblecidereddike; 1 spsk olivenolie
+6,Krydret Kikærtegryde med Spinat og Tomat,vegetar,2,240 g kikærter; 100 g spinat; 200 g hakkede tomater; 1 stk løg; 1 fed hvidløg; 1 spsk olivenolie
+7,Blomkåls-Kartoffelmos med Græsk Yoghurt,vegetar,2,400 g blomkål; 200 g kartofler; 100 g græsk yoghurt 10%; 1 spsk smør
+8,Æblesalat med Grønkål og Gedeost,vegetar,2,100 g grønkål; 2 stk æbler; 60 g gedeost; 30 g valnødder; 1 stk citron; 2 spsk olivenolie
+9,Rødbedebøffer med Quinoa og Feta,vegetar,2,200 g rødbeder; 75 g quinoa; 75 g feta; 1 stk æg; 30 g havregryn; 1 spsk smør
+10,Linsegryde med Gulerod og Selleri,vegetar,2,150 g røde linser; 150 g gulerødder; 100 g knoldselleri; 1 stk løg; 200 g hakkede tomater; 1 spsk olivenolie
+11,Kartoffelgratin med Ost og Porre,vegetar,2,400 g kartofler; 1 stk porre; 100 g ost; 150 ml piskefløde; 1 fed hvidløg
+12,Vegetarisk Bolognese med Røde Linser,vegetar,2,150 g røde linser; 250 g hakkede tomater; 150 g gulerødder; 1 stk løg; 1 fed hvidløg; 150 g fuldkornspasta
+13,One Pot Chili sin Carne,vegetar,2,150 g røde linser; 240 g sorte bønner; 240 g kidneybønner; 400 g hakkede tomater; 1 stk rød peberfrugt; 1 stk løg
+14,One Pot Indisk Vegetar Karry,vegetar,2,240 g kikærter; 100 g røde linser; 200 ml kokosmælk; 150 g spinat; 1 stk løg; 15 g frisk ingefær
+15,Vegetarisk Karrysuppe med Kokosmælk,vegetar,2,200 g gulerødder; 250 g kartofler; 200 ml kokosmælk; 1 stk løg; 1 stk æble
+16,Cremet Kartoffel-Porresuppe,vegetar,2,500 g kartofler; 2 stk porrer; 1 stk løg; 1 fed hvidløg; 150 ml piskefløde; 1 spsk smør
+17,Cremet Grønkålssuppe med Fløde,vegetar,2,300 g kartofler; 150 g grønkål; 1 stk løg; 100 ml piskefløde; 1 spsk smør
+18,Linsesovs med Kokos og Peberfrugt,vegetar,2,100 g røde linser; 1 stk løg; 1 stk rød peberfrugt; 200 g hakkede tomater; 200 ml kokosmælk; 150 g ris
+19,Bagt Aubergine med Tomat og Mozzarella,vegetar,2,1 stk aubergine; 200 g hakkede tomater; 125 g mozzarella; 1 fed hvidløg; 1 spsk olivenolie
+20,Fuldkornspasta med Broccoli og Parmesan,vegetar,2,150 g fuldkornspasta; 200 g broccoli; 50 g parmesan; 100 ml piskefløde; 1 fed hvidløg
+21,Grøntsagswok med Broccoli og Sesam,vegetar,2,150 g fuldkornsnudler; 200 g broccoli; 150 g gulerødder; 1 stk rød peberfrugt; 20 g sesamfrø; 2 spsk sojasauce
+22,Bagt Græskar og Peberfrugtcreme med Couscous,vegetar,2,0.5 stk hokkaido græskar; 2 stk røde peberfrugter; 150 g grov couscous; 75 g mandler; 1 stk citron; 1 fed hvidløg
+23,Helstegt Blomkål med Sesam og Salat,vegetar,2,0.5 stk blomkål; 15 g sesamfrø; 2 spsk olivenolie; 150 g cherrytomater; 100 g spidskål
+24,Cremet Kartoffelsalat med Hvide Bønner,vegetar,2,400 g kartofler; 240 g hvide bønner; 100 g græsk yoghurt 10%; 1 bundt purløg; 1 stk rødløg
+25,Frisk Agurkesalat med Quinoa og Feta,vegetar,2,1 stk agurk; 100 g quinoa; 100 g feta; 1 bundt dild; 1 spsk æblecidereddike; 1 spsk olivenolie
+26,Rugbrødsmad med Æg og Avocado,vegetar,2,4 skiver rugbrød; 3 stk æg; 1 stk avocado; 50 g spinat; 1 spsk mayonnaise
+27,Couscoussalat med Kikærter og Granatæble,vegetar,2,100 g grov couscous; 120 g kikærter; 0.5 stk granatæble; 1 stk citron; 1 bundt persille; 1 spsk olivenolie
+28,Gulerods- og Pastinakbrud,vegetar,2,250 g hvedemel; 150 g gulerødder; 100 g pastinakker; 150 ml mælk; 1 spsk smør
+29,Proteinpandekager med Græsk Yoghurt,vegetar,2,100 g havregryn; 2 stk æg; 200 ml mælk; 150 g græsk yoghurt 10%; 1 stk æble
+30,Cremet Risengrød med Quinoa og Kanel,vegetar,2,100 g grødris; 50 g quinoa; 500 ml sødmælk; 1 spsk smør
+31,Spidskålswok med Æg og Nødder,vegetar,2,250 g spidskål; 3 stk æg; 150 g gulerødder; 40 g mandler; 2 spsk sojasauce; 1 spsk smør
+32,Bønnepostej med Rødbede og Rugbrød,vegetar,2,240 g hvide bønner; 1 stk løg; 1 fed hvidløg; 100 g rødbeder; 4 skiver rugbrød; 1 spsk olivenolie
+33,Omelet med Porre og Gedeost,vegetar,2,4 stk æg; 1 stk porre; 60 g gedeost; 1 spsk smør; 100 g cherrytomater
+34,Marineret Rødkål med Avocado og Valnødder,vegetar,2,300 g rødkål; 1 stk avocado; 40 g valnødder; 1 stk appelsin; 1 spsk olivenolie
+35,Rodfrugtfad med Feta og Græskarkerner,vegetar,2,250 g gulerødder; 200 g pastinakker; 200 g kartofler; 100 g feta; 30 g græskarkerner; 2 spsk olivenolie
+36,Matjessild med Æg og Purløg,fisk,2,150 g matjessild; 3 stk æg; 50 g cremefraiche 38%; 1 bundt purløg; 4 skiver rugbrød
+37,"Dampet Torsk med Smør, Persille og Kartofler",fisk,2,300 g torsk; 400 g kartofler; 150 g gulerødder; 25 g smør; 1 bundt persille
+38,Fiskefrikadeller med Quinoa og Dild,fisk,2,250 g torsk; 75 g quinoa; 1 stk æg; 1 stk løg; 1 bundt dild; 1 spsk smør
+39,Fisk i Fad med Citron og Porre,fisk,2,300 g torsk; 1 stk porre; 150 g gulerødder; 1 stk citron; 100 ml piskefløde
+40,Torskefrikadeller med Rødbedesalat,fisk,2,250 g torsk; 200 g rødbeder; 1 stk æg; 1 stk løg; 100 g græsk yoghurt 10%
+41,Bagt Laks med Citron og Broccoli,fisk,2,250 g laks; 250 g broccoli; 1 stk citron; 1 spsk olivenolie; 1 bundt dild
+42,Fiskesuppe med Rodfrugter og Dild,fisk,2,250 g torsk; 200 g kartofler; 150 g gulerødder; 1 stk porre; 100 ml piskefløde; 1 bundt dild
+43,Rugbrød med Varmrøget Makrel og Æg,fisk,2,150 g makrel; 2 stk æg; 1 stk agurk; 4 skiver rugbrød; 1 bundt purløg
+44,Saftige Frikadeller med Linser og Kartofler,kød,2,150 g hakket oksekød; 100 g røde linser; 1 stk løg; 1 stk æg; 400 g kartofler
+45,Æggekage med Bacon og Spinat,kød,2,4 stk æg; 75 g bacon; 100 g spinat; 150 g tomater; 50 ml mælk
+46,Gule Ærter med Gulerødder og Bacon,kød,2,200 g gule ærter; 100 g røde linser; 100 g bacon; 1 stk løg; 150 g gulerødder
+47,One Pot Kylling i Karry med Grønt,kød,2,250 g kyllingebryst; 100 g røde linser; 150 g gulerødder; 1 stk løg; 200 ml kokosmælk
+48,One Pot Kylling med Broccoli og Fløde,kød,2,250 g kyllingebryst; 200 g broccoli; 100 g quinoa; 100 ml piskefløde; 1 stk løg
+49,Tarteletter med Kylling og Grønt,kød,2,4 stk tarteletter; 200 g kyllingebryst; 100 g knoldselleri; 100 g ærter; 100 g gulerødder
+50,Chili con Carne med Bønner,kød,2,200 g hakket oksekød; 240 g sorte bønner; 240 g kidneybønner; 400 g hakkede tomater; 1 stk løg
+51,Svamperagout med kartoffelmos,vegetar,2, 300 g kartofler; 650 g champignon; 1 hvidløg; 150 ml rødvin; 200 ml væske
