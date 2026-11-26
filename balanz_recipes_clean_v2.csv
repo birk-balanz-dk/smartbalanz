@@ -49,4 +49,35 @@ id,title,diet,servings,ingredients
 48,One Pot Kylling med Broccoli og Fløde,kød,2,250 g kyllingebryst; 200 g broccoli; 100 g quinoa; 100 ml piskefløde; 1 stk løg
 49,Tarteletter med Kylling og Grønt,kød,2,4 stk tarteletter; 200 g kyllingebryst; 100 g knoldselleri; 100 g ærter; 100 g gulerødder
 50,Chili con Carne med Bønner,kød,2,200 g hakket oksekød; 240 g sorte bønner; 240 g kidneybønner; 400 g hakkede tomater; 1 stk løg
-51,Svamperagout med kartoffelmos,vegetar,2, 300 g kartofler; 650 g champignon; 1 hvidløg; 150 ml rødvin; 200 ml væske
+51,Blomkålsret med Æg og Parmesan,vegetar,2,400 g blomkål; 4 stk æg; 40 g parmesan; 20 g smør; 10 g persille; 1 fed hvidløg
+52,"Linsesuppe med Ingefær, Gurkemeje og Rygeost",vegetar,2,150 g røde linser; 1 stk løg; 2 fed hvidløg; 15 g ingefær; 200 ml kokosmælk; 100 g rygeost; 5 g gurkemeje
+53,"Omelet med Svampe, Spinat og Fetaost",vegetar,2,4 stk æg; 150 g champignon; 100 g spinat; 75 g feta; 20 g smør; 1 spsk olivenolie; 0.5 stk citron
+54,"Kikærtefad med Tomater, Peberfrugt og Fetaost",vegetar,2,240 g kikærter; 200 g cherrytomater; 1 stk peberfrugt; 1 stk rødløg; 100 g feta; 2 spsk olivenolie; 10 g persille
+55,Gratineret Blomkål med Fløde og Lagret Ost,vegetar,2,500 g blomkål; 150 ml fløde; 100 g ost; 2 fed hvidløg; 15 g smør; 5 g timian
+56,"Grønkålssalat med Kikærter, Avocado og Citrontahini",vegetar,2,150 g grønkål; 240 g kikærter; 1 stk avocado; 75 g feta; 2 spsk tahini; 0.5 stk citron; 1 spsk olivenolie
+57,"Squashret med Æg, Fetaost og Krydderurter",vegetar,2,1.5 stk squash; 4 stk æg; 75 g feta; 20 g smør; 1 fed hvidløg; 10 g basilikum; 0.5 stk citron
+58,Røde Linser Dal med Kokosmælk og Spinat,vegetar,2,150 g røde linser; 200 ml kokosmælk; 100 g spinat; 1 stk løg; 2 fed hvidløg; 15 g ingefær; 0.5 stk citron
+59,"Æggekage med Forårsløg, Dild og Rygeost",vegetar,2,4 stk æg; 1 bundt forårsløg; 15 g dild; 100 g rygeost; 20 g smør
+60,"Svampegryde med Fløde, Timian og Byg",vegetar,2,250 g champignon; 100 g perlebyg; 150 ml fløde; 40 g parmesan; 20 g smør; 2 fed hvidløg; 5 g timian
+61,Bagte Rodfrugter med Fetaost og Valnødder,vegetar,2,200 g knoldselleri; 200 g gulerødder; 150 g pastinak; 100 g feta; 40 g valnødder; 2 spsk olivenolie; 5 g timian
+62,Blomkålsrisotto med Parmesan og Citron,vegetar,2,450 g blomkål; 100 ml fløde; 60 g parmesan; 1 stk løg; 2 fed hvidløg; 15 g smør; 0.5 stk citron; 10 g persille
+63,Kikærte Curry med Kokosmælk og Grønkål,vegetar,2,240 g kikærter; 200 ml kokosmælk; 150 g grønkål; 1 stk løg; 2 fed hvidløg; 15 g ingefær; 2 tsk karry; 0.5 stk citron
+64,Grøn Frittata med Asparges og Gedeost,vegetar,2,6 stk æg; 200 g asparges; 100 g spinat; 80 g gedeost; 20 g smør
+65,"Sorte Bønner med Peberfrugt, Løg og Fetaost",vegetar,2,240 g sorte bønner; 1 stk peberfrugt; 1 stk rødløg; 150 g cherrytomater; 100 g feta; 2 spsk olivenolie; 1 tsk spidskommen; 0.5 stk lime
+66,Persillesuppe med Æg og Surdejscrouton,vegetar,2,50 g persille; 4 stk æg; 100 ml fløde; 25 g smør; 1 stk løg; 1 skive surdejsbrød; 0.5 stk citron
+67,Blomkålsmos med Pocherede Æg og Kapers,vegetar,2,450 g blomkål; 4 stk æg; 25 g smør; 50 ml fløde; 20 g kapers; 10 g dild; 0.5 stk citron
+68,Linse- og Rødbedesalat med Creme Fraiche,vegetar,2,150 g grønne linser; 250 g rødbeder; 1 stk rødløg; 100 ml creme fraiche; 15 g dild; 1 spsk æblecidereddike; 10 g peberrod
+69,Svampe- og Spinatlasagne med Squashplader,vegetar,2,2 stk squash; 250 g champignon; 150 g spinat; 150 ml fløde; 60 g parmesan; 25 g smør; 2 fed hvidløg
+70,Bagte Æg i Tomatsauce med Fetaost,vegetar,2,4 stk æg; 400 g hakkede tomater; 100 g feta; 1 stk løg; 2 fed hvidløg; 2 spsk olivenolie; 1 tsk spidskommen
+71,Grøntsagscurry med Kikærter og Kokosmælk,vegetar,2,240 g kikærter; 250 g blomkål; 100 g spinat; 200 ml kokosmælk; 15 g ingefær; 2 tsk karry; 0.5 stk citron
+72,Æggekage med Rødkål og Sennep,vegetar,2,4 stk æg; 250 g rødkål; 25 g smør; 1 spsk æblecidereddike; 2 tsk grov sennep
+73,"Hvide Bønner med Salvie, Citron og Parmesan",vegetar,2,240 g hvide bønner; 100 g spinat; 50 g parmesan; 25 g smør; 2 fed hvidløg; 10 g salvie; 0.5 stk citron
+74,Blomkålssuppe med Ristede Valnødder og Karse,vegetar,2,450 g blomkål; 100 ml fløde; 40 g valnødder; 20 g smør; 2 fed hvidløg; 1 bakke karse; 0.5 stk citron
+75,"Kikærter med Spinat, Hvidløg og Røget Paprika",vegetar,2,240 g kikærter; 150 g spinat; 75 g feta; 2 fed hvidløg; 2 spsk olivenolie; 1 tsk røget paprika; 0.5 stk citron
+76,Gratineret Porre med Æg og Lagret Ost,vegetar,2,3 stk porrer; 4 stk æg; 100 g ost; 25 g smør; 50 ml fløde
+77,Bygrisotto med Svampe og Friske Urter,vegetar,2,120 g perlebyg; 250 g champignon; 50 g parmesan; 20 g smør; 1 stk løg; 2 fed hvidløg; 15 g persille
+78,Grønkålsfrittata med Fetaost og Solsikkefrø,vegetar,2,6 stk æg; 150 g grønkål; 80 g feta; 30 g solsikkefrø; 20 g smør
+79,Grønkålssalat med Kikærter og Røget Makrel,fisk,2,150 g grønkål; 240 g kikærter; 150 g varmrøget makrel; 1 stk avocado; 2 spsk tahini; 0.5 stk citron
+80,Kikærte Curry med Makrel og Grønkål,fisk,2,240 g kikærter; 150 g makrel; 200 ml kokosmælk; 150 g grønkål; 1 stk løg; 2 tsk karry; 0.5 stk citron
+81,Bagte Æg i Tomatsauce med Ansjoser og Feta,fisk,2,4 stk æg; 400 g hakkede tomater; 40 g ansjoser; 75 g feta; 1 stk løg; 2 fed hvidløg; 2 spsk olivenolie
+82,Bygrisotto med Svampe og Røget Sild,fisk,2,120 g perlebyg; 250 g champignon; 150 g røget sild; 40 g parmesan; 20 g smør; 1 stk løg; 15 g persille
