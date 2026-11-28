@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.0",
+    "version": "1.1",
     "created": "2026-05-02",
     "author": "SmartBalanz",
     "description": "Råvaredatabase med GI-værdier og SmartBalanz-modifikatorer",
@@ -9,7 +9,8 @@
       "DTU Fødevareinstituttet",
       "Atkinson et al."
     ],
-    "notes": "GI-værdier er vejledende. Modifikatorer angiver procentvis GI-reduktion ved specifik tilberedning."
+    "notes": "GI-værdier er vejledende. Modifikatorer angiver procentvis GI-reduktion ved specifik tilberedning.",
+    "updated": "2026-11-28"
   },
   "kategorier": {
     "stivelse": "Stivelsesholdige råvarer — primær GI-fokus",
@@ -339,6 +340,11 @@
       ],
       "substitutioner": [
         {
+          "råvare": "Ølandshvedemel stenkværnet (50% groft / 50% sigtet)",
+          "gi": 45,
+          "note": "SmartBalanz favorit til tærtedej og bagværk — lavere GI, stenkværnet næring og blidere glutenstruktur"
+        },
+        {
           "råvare": "Mandelmel",
           "gi": 25,
           "note": "Keto-venlig — ændrer tekstur"
@@ -347,16 +353,11 @@
           "råvare": "Havremel",
           "gi": 55,
           "note": "Bedre fiber, lettere substitution"
-        },
-        {
-          "råvare": "Ølandshvedemel stenkværnet",
-          "gi": 45,
-          "note": "Den ægte vare — signifikant bedre end hvidt hvedemel"
         }
       ],
       "bandlyst": false,
       "before_after_kandidat": true,
-      "noter": "Standard hvedemel er problematisk. Ølandshvede er helt anderledes produkt."
+      "noter": "Standard hvedemel er problematisk. Brug i stedet en 50/50 blanding af stenkværnet groft og sigtet økologisk Ølandshvedemel (f.eks. fra Gram Slot eller Meyers). Selvom Ølandshvede har højere protein/glutenprocent, er glutenstrukturen mere eftergivende og langt blidere for fordøjelsen end moderne forædlet hvede — samtidig bevares kim og skaldele ved stenkværning."
     },
     {
       "id": "sti_010",
@@ -697,7 +698,7 @@
       ],
       "bandlyst": false,
       "before_after_kandidat": false,
-      "noter": "SmartBalanz standard-fedt. Sænker GI for hele måltidet. Brug rigeligt."
+      "noter": "SmartBalanz standard-fedt. Sænker GI for hele måltidet og tåler høj stegevarme. Køkken-hack: Lidls økologiske smør produceres af Naturmælk og koster ofte omkring 15 kr. — samme ægte syrnede kvalitet til halv pris af specialbutikkerne."
     },
     {
       "id": "fed_002",
@@ -735,7 +736,7 @@
       ],
       "bandlyst": false,
       "before_after_kandidat": false,
-      "noter": "God til kolde retter og dressinger. Ikke ideel til høj varme."
+      "noter": "Vælg altid koldpresset, ufiltreret ekstra jomfru olivenolie i glasflaske fra én dokumenteret oprindelse for at undgå forfalskninger og blødgørere. Køkken-hack: Økologisk Farchioni 'Il Casolare' Grezzo Naturale (fås i bl.a. større REMA 1000-butikker) bevarer de antiinflammatoriske polyfenoler. Opbevar mørkt og brug til dressinger, tærtedej og lav-til-middel varme."
     },
     {
       "id": "fed_004",
@@ -1245,6 +1246,29 @@
         "alle stivelsesretter"
       ],
       "praktisk": "Altid fedt + protein + kulhydrat i samme måltid"
+    }
+  ],
+  "smartbalanz_koekken_hacks": [
+    {
+      "id": "hack_001",
+      "titel": "50/50 Stenkværnet Ølandshvedemel (Groft + Sigtet)",
+      "kategori": "mel_og_bagvaerk",
+      "kerneprincip": "Bland halvt groft og halvt sigtet stenkværnet Ølandshvedemel (f.eks. Gram Slot + Meyers) med vand, lidt salt og ufiltreret olivenolie til tærtedej.",
+      "hvorfor_det_virker": "Ølandshvede er en gammel nordisk kulturhvede med højere mineral- og proteinindhold, men en blødere og mere strækbar glutenstruktur end moderne industrivede — derfor opleves den markant lettere for maven, mens stenkværningen bevarer kimen."
+    },
+    {
+      "id": "hack_002",
+      "titel": "Ægte Syrnet Øko-Smør til Discountpris",
+      "kategori": "fedt_og_stegning",
+      "kerneprincip": "Brug ægte syrnet økologisk smør til stegning og som GI-sænker på varme grøntsager og kartofler.",
+      "hvorfor_det_virker": "Lidls økologiske smør leveres af det sønderjyske mejeri Naturmælk, men sælges ofte til ca. 15 kr. mod 35 kr. under eget mærke. Smør tåler stegevarme uden at oxidere og forsinker mavens tømning."
+    },
+    {
+      "id": "hack_003",
+      "titel": "Ufiltreret Koldpresset Olivenolie i Glas",
+      "kategori": "fedt_og_polyfenoler",
+      "kerneprincip": "Vælg ufiltreret økologisk ekstra jomfru olivenolie på glasflaske (f.eks. Farchioni 'Il Casolare' hos udvalgte REMA 1000-butikker) og opbevar den mørkt.",
+      "hvorfor_det_virker": "Olivenolie er en af verdens mest forfalskede fødevarer. En ufiltreret enkeltlands-olie bevarer frugtkødets polyfenoler (oleocanthal), som virker antiinflammatorisk og beskytter hjernen."
     }
   ]
 }
